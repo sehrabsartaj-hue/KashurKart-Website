@@ -1,0 +1,6 @@
+{
+  "name": "KashurKart — Discover the Treasures of Kashmir",
+  "description": "KASHURKART (KashmirKart) is a luxury e-commerce storefront for authentic Kashmiri Apples, Dry Fruits, Pampore Mongra Saffron, Kashmiri Food, Heritage Handicrafts, and Sozni Pashmina Clothing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

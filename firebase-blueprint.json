@@ -1,0 +1,332 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A Kashmiri product listed in the KashurKart storefront.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Kashmiri Apples",
+            "Dry Fruits",
+            "Saffron and Spices",
+            "Kashmiri Food",
+            "Handicrafts",
+            "Clothing"
+          ]
+        },
+        "origin": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "shortDescription": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "imageFocusClass": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "images": {
+          "type": "array",
+          "description": "Bounded list of product image URLs (max 8)."
+        },
+        "price": {
+          "type": "number"
+        },
+        "compareAtPrice": {
+          "type": "number"
+        },
+        "discountPercent": {
+          "type": "number"
+        },
+        "stock": {
+          "type": "number"
+        },
+        "inStock": {
+          "type": "boolean"
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "rating": {
+          "type": "number"
+        },
+        "reviewCount": {
+          "type": "number"
+        },
+        "specialOfferLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "specifications": {
+          "type": "array",
+          "description": "Bounded list of key specifications / highlights (max 12)."
+        },
+        "variants": {
+          "type": "array",
+          "description": "Bounded list of pack/size variants (max 8)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "category",
+        "description",
+        "image",
+        "price",
+        "stock",
+        "inStock",
+        "published",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A customer checkout order stored in KashurKart.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Pending",
+            "Confirmed",
+            "Packed",
+            "Shipped",
+            "Delivered",
+            "Cancelled"
+          ]
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "customerEmail": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 30
+        },
+        "deliveryAddress": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 400
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "state": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "postalCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 20
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["Card", "UPI", "Cash on Delivery"]
+        },
+        "items": {
+          "type": "array",
+          "description": "Ordered cart line items (max 50)."
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "discount": {
+          "type": "number"
+        },
+        "promoCode": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "shipping": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "estimatedDelivery": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderNumber",
+        "status",
+        "customerName",
+        "customerEmail",
+        "customerPhone",
+        "deliveryAddress",
+        "city",
+        "state",
+        "postalCode",
+        "paymentMethod",
+        "items",
+        "subtotal",
+        "discount",
+        "shipping",
+        "total",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized store owner record.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "StoreMeta": {
+      "title": "StoreMeta",
+      "description": "Store initialization and owner access verification document.",
+      "type": "object",
+      "properties": {
+        "catalogSeeded": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["catalogSeeded", "updatedAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Storefront WhatsApp Business ordering and delivery configuration managed by the store owner.",
+      "type": "object",
+      "properties": {
+        "storeName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "whatsappPhone": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^(|[1-9][0-9]{9,14})$"
+        },
+        "whatsappEnabled": {
+          "type": "boolean"
+        },
+        "deliveryCharge": {
+          "type": "number"
+        },
+        "freeDeliveryThreshold": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "storeName",
+        "whatsappPhone",
+        "whatsappEnabled",
+        "deliveryCharge",
+        "freeDeliveryThreshold",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "KashurKart product catalog items managed by the owner and publicly readable when published."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders submitted via checkout; readable and updatable by the store owner or the authenticated customer who placed the order."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized store owner UIDs."
+    },
+    "/storeMeta/{metaId}": {
+      "schema": { "$ref": "#/entities/StoreMeta" },
+      "description": "Store metadata including catalogState, storeSettings (WhatsApp & delivery config), and ownerAccess."
+    }
+  }
+}
